@@ -82,7 +82,7 @@ He uses a tool that lets him guess passwords at a rate of up to 50 billion a sec
 1. unknown404 gains access to StudySwap's whole password list.
 2. It's encrypted. Not the real password. *Yet.*
 3. unknown404's tool tests millions of guesses a second.
-   - This one step eats **56% of a hacker's total effort.** More than everything else combined. That's why the weak algorithm above makes the rest of this attack so cheap.
+   - Guembe and colleagues found that 56% of the AI-driven attack techniques they identified fell under **access and penetration**, the stage where attackers try to gain access to systems. AI can help attackers carry out those attempts faster and at a larger scale.
    - Source: Guembe et al., 2022 → https://doi.org/10.1080/08839514.2022.2037254
 4. Utilizing the flaw of the MD5 algorithm, the hacker eventually cracks the password!
 
