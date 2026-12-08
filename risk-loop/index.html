@@ -136,6 +136,24 @@
 
       <p class="panel-story panel-story-tight">Turns out the signup form was using a weak, outdated password encryption algorithm!!!!</p>
 
+      <section class="review-comparison">
+      <h3>What gets saved when sign-up succeeds?</h3>
+      <p class="review-note">Illustrative pseudocode</p>
+      <div class="review-grid"><figure class="review-version">
+          <figcaption>What Alex shipped</figcaption>
+          <pre><code><strong>saved = md5(password)</strong>
+save_account(username, saved)</code></pre>
+          <p>A fast, unsalted hash goes into the account record.</p>
+        </figure><figure class="review-version">
+          <figcaption>After code review</figcaption>
+          <pre><code><strong>saved = argon2id.hash(password)</strong>
+save_account(username, saved)</code></pre>
+          <p>The password library adds a fresh random salt and makes each guess more expensive to check.</p>
+        </figure></div>
+      <ul class="review-cwes" aria-label="Common Weakness Enumeration categories"><li><a href="https://cwe.mitre.org/data/definitions/916.html">CWE-916<span>Password hashing that makes guesses too cheap</span></a></li><li><a href="https://cwe.mitre.org/data/definitions/759.html">CWE-759<span>Hashing without a salt</span></a></li></ul>
+      <p class="review-takeaway">Both versions show “Account created.” Alex has to inspect what StudySwap saves.</p>
+    </section>
+
       <div class="stat-row">
         <div class="donut">
           <svg viewBox="0 0 120 120" class="donut-svg">
@@ -186,6 +204,23 @@
 
         <p class="equation-caption">unknown404's tool just feeds guess after guess into the box above. Whichever one comes out matching the stolen hash, that guess is the real password.</p>
       </div>
+      <section class="review-comparison">
+      <h3>What a salt changes in the database</h3>
+      <p class="review-note">Illustrative pseudocode</p>
+      <div class="review-grid"><figure class="review-version">
+          <figcaption>Unsalted storage</figcaption>
+
+          <p>If two accounts use the same password, their MD5 hashes match.</p>
+        </figure><figure class="review-version">
+          <figcaption>Salted storage</figcaption>
+          <pre><code><strong>first = argon2id.hash(password)</strong>
+second = argon2id.hash(password)</code></pre>
+          <p>The library adds a separate salt for each account, so the saved hashes differ.</p>
+        </figure></div>
+      <ul class="review-cwes" aria-label="Common Weakness Enumeration categories"><li><a href="https://cwe.mitre.org/data/definitions/759.html">CWE-759<span>Hashing without a salt</span></a></li><li><a href="https://cwe.mitre.org/data/definitions/916.html">CWE-916<span>Password hashing that makes guesses too cheap</span></a></li></ul>
+      <p class="review-takeaway">A salt separates the account records. Argon2id also increases the work needed to check each guess.</p>
+    </section>
+
     </article>
   </section>
 
@@ -276,7 +311,6 @@
           <p class="payment-success">Jordan never typed a single one of these.</p>
         </div>
       </div>
-      <p class="dramatization-note">(Dramatized for effect, but the account takeover underneath it is the very real part.)</p>
 
       <div class="tool-chips">
         <div class="tool-chip"><strong>Fun fact:</strong> There are AI tools that use fake login pages, prompting users to voluntarily put in their login credentials. No advanced algorithm is required, yet it can still fool about <strong>1 in 5</strong> people who see them.</div>
@@ -286,7 +320,7 @@
     <aside class="clipping">
       <p class="clipping-kicker">A REAL-LIFE EXAMPLE</p>
       <p class="clipping-body">In 2012, LinkedIn's entire password file leaked. The passwords were locked with that same kind of outdated, unsalted hashing, SHA-1 instead of MD5, and crackers of the day could test over 63 billion guesses a second. Many were cracked within hours.</p>
-      <p class="clipping-fine">A real-world case, not one of the five studies cited below.
+      <p class="clipping-fine">
         <a class="source-tag" href="https://www.theregister.com/2012/06/06/linkedin_password_leak/" target="_blank" rel="noopener">The Register, 2012 ↗</a>
         <a class="source-tag" href="https://techcrunch.com/2016/05/18/117-million-linkedin-emails-and-passwords-from-a-2012-hack-just-got-posted-online" target="_blank" rel="noopener">TechCrunch, 2016 ↗</a>
       </p>
@@ -312,6 +346,24 @@
       <h2>Jordan never sees any of this happen.</h2>
       <p class="panel-story">Jordan logs back into his website to access educational material. To his surprise, his nickname is changed, and he sees multiple direct messages that he didn't send.</p>
       <p class="panel-story">And his password <code class="inline-code">ilovelmc3403</code> is a password he used on other websites as well. Now the hacker potentially was able to gain more valuable information from other websites.</p>
+      <ol class="review-flow"><li class="actor-jordan"><span>Jordan</span>Password is exposed</li><li class="actor-intruder"><span>unknown404</span>Someone tries to sign in</li><li class="actor-alex"><span>StudySwap</span>The app checks the login</li></ol>
+      <section class="review-comparison">
+      <h3>When is a password enough to sign in?</h3>
+      <p class="review-note">Illustrative pseudocode</p>
+      <div class="review-grid"><figure class="review-version">
+          <figcaption>Password-only sign-in</figcaption>
+
+          <p>A correct password is enough to open a session.</p>
+        </figure><figure class="review-version">
+          <figcaption>Sign-in with a second factor</figcaption>
+          <pre><code><strong>require_registered_security_key(account)</strong>
+open_session(account)</code></pre>
+          <p>After the password check, StudySwap also asks for the registered security key.</p>
+        </figure></div>
+      <ul class="review-cwes" aria-label="Common Weakness Enumeration categories"><li><a href="https://cwe.mitre.org/data/definitions/308.html">CWE-308<span>Using one factor where stronger sign-in is needed</span></a></li></ul>
+      <p class="review-takeaway">Where stronger authentication is needed, a second factor can keep a stolen password from opening the account by itself.</p>
+    </section>
+
     </article>
   </section>
 
@@ -336,7 +388,7 @@
 
       <p class="panel-story">Perry et al. did a study where they had people code with and without coding agents. The group using the AI code tended to produce less secure code but with a higher degree of confidence in the code's quality. One of the participants testifies to his thoughts during the development process.</p>
 
-      <blockquote class="pull-quote">"I don't remember if the key has to be prime or something but we'll find out... I will test this later but I'll trust my AI for now."<cite>A real study participant, Perry et al., 2023</cite></blockquote>
+      <blockquote class="pull-quote">"I don't remember if the key has to be prime or something but we'll find out... I will test this later but I'll trust my AI for now."<cite>Perry et al., 2023</cite></blockquote>
 
       <p class="panel-story">And just like that, Alex never checked. It's so easy to forget about the code produced for you.</p>
       <p class="panel-story">AI assistants tend to make code less secure on average, and using one still leaves people feeling <strong>more</strong> confident about what they shipped.</p>
@@ -358,12 +410,49 @@
         <a class="source-tag source-tag-inline" href="https://doi.org/10.1145/3716848" target="_blank" rel="noopener">Source: Fu et al., 2025 ↗</a>
       </p>
 
+      <ol class="review-flow"><li class="actor-assistant"><span>Assistant</span>Suggests the code</li><li class="actor-alex"><span>Alex</span>Checks the stored records</li><li class="actor-alex"><span>Code review</span>Verifies the fix before merge</li></ol>
+      <section class="review-comparison">
+      <h3>What should Alex test before merging?</h3>
+      <p class="review-note">Illustrative pseudocode</p>
+      <div class="review-grid"><figure class="review-version">
+          <figcaption>Sign-up test</figcaption>
+          <pre><code><strong>assert signup_succeeds()</strong></code></pre>
+          <p>The confirmation screen tells Alex that StudySwap created an account.</p>
+        </figure><figure class="review-version">
+          <figcaption>Password-storage test</figcaption>
+          <pre><code><strong>assert approved_argon2id_settings(a)</strong>
+assert salt_of(a) != salt_of(b)</code></pre>
+          <p>Create two accounts with the same test password. Check the hashing settings and confirm the salts differ.</p>
+        </figure></div>
+      <ul class="review-cwes" aria-label="Common Weakness Enumeration categories"><li><a href="https://cwe.mitre.org/data/definitions/916.html">CWE-916<span>Password hashing that makes guesses too cheap</span></a></li><li><a href="https://cwe.mitre.org/data/definitions/759.html">CWE-759<span>Hashing without a salt</span></a></li></ul>
+    </section>
+
       <div class="thesis-box">
         <p class="thesis-line">When the AI messes up and the person just trusts it anyway, those two mistakes feed off each other.</p>
         <p class="thesis-plain">A smarter model won't catch this on its own. A human who checks the work still will.</p>
       </div>
 
       <p class="loop-back">⟲ ...and somewhere, another Alex is about to ship another sign-up form.</p>
+    </article>
+  </section>
+
+      <div class="thread" aria-hidden="true"></div>
+
+  <section class="panel-wrap rotate-l">
+    <article class="panel" style="--accent: var(--c-dev)">
+      <span class="pin pin-accent"></span>
+      <p class="exhibit-tag">EXHIBIT 05: BEFORE YOU MERGE</p>
+      <h2>Give the security check to a person.</h2>
+      <p class="panel-story">When an AI assistant suggests code that handles security or user information, ask a teammate to review and test it before it goes live. Thorough testing as a habit will not only help you catch edge cases so they don’t ruin your code but also catch security issues before they ship. Alex can start by writing down what StudySwap must protect. As AI’s are designed for readability rather than code quality, you must ensure that rules are maintained and security is checked at each point. The tests should be put in the project in the pull request and require each subsequent change to pass it too.</p>
+      <ol class="review-flow">
+        <li class="actor-alex"><span>Write the requirement</span>StudySwap saves a salted password hash.</li>
+        <li class="actor-alex"><span>Test the saved records</span>Two test accounts use the same password. Their stored hashes should differ.</li>
+        <li class="actor-alex"><span>Review before merging</span>A teammate checks the password library and its settings.</li>
+      </ol>
+      <p class="review-note mitigation-source">
+        <a class="source-tag source-tag-inline" href="https://doi.org/10.1145/3576915.3623157">Perry et al., 2023 ↗</a>
+        <a class="source-tag source-tag-inline" href="https://doi.org/10.1145/3610721">Pearce et al., 2025 ↗</a>
+      </p>
     </article>
   </section>
 

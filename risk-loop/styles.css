@@ -320,3 +320,87 @@ main { max-width: 760px; margin: 0 auto; padding: 0 1.25rem; }
   .blackbox-outputs { align-items: flex-start; }
   .blackbox-outputs .blackbox-row { flex-direction: row; }
 }
+
+/* ---------- STUDYSWAP CODE REVIEW ---------- */
+.review-comparison { margin: 1.25rem 0; }
+.review-comparison h3 { margin: 0 0 0.35rem; font-size: 1.12rem; }
+.review-note { margin: 0 0 0.7rem; font-size: 0.78rem; color: var(--ink-soft); }
+.review-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.65rem; }
+.review-version {
+  display: grid; grid-template-rows: auto auto 1fr; align-content: start;
+  margin: 0; padding: 0.75rem; background: #fff8e8; border: 1px solid #d8c79e;
+  border-radius: 5px; border-top: 3px solid var(--string);
+}
+.review-version + .review-version { border-top-color: var(--c-ai); }
+.review-version figcaption { font-weight: 700; margin-bottom: 0.4rem; }
+.review-version pre {
+  margin: 0 0 0.5rem; padding: 0.55rem; border-radius: 4px;
+  background: var(--ink); color: #fff8e8; font-size: 0.76rem; line-height: 1.55;
+  white-space: pre-wrap; overflow-wrap: anywhere;
+}
+.review-version code { white-space: inherit; }
+.review-version p { margin: 0; font-size: 0.86rem; }
+.review-cwes {
+  position: relative; display: grid; gap: 0.27rem; list-style: none;
+  margin: 0 0 0.75rem 0.85rem; padding: 0.65rem 0 0 1.5rem;
+}
+.review-cwes::before, .review-cwes li::before {
+  content: ""; position: absolute; top: 0; border-left: 2px solid var(--string);
+}
+.review-cwes::before { left: 0; height: 0.65rem; }
+.review-cwes li { position: relative; }
+.review-cwes li::before { left: -1.5rem; height: calc(100% + 0.27rem); }
+.review-cwes li:last-child::before { height: 0.72rem; }
+.review-cwes li::after {
+  content: ""; position: absolute; left: -1.5rem; top: 0.72rem; transform: translateY(-50%);
+  width: 1.35rem; height: 0.55rem; background: var(--string);
+  clip-path: polygon(0 40%, 68% 40%, 68% 0, 100% 50%, 68% 100%, 68% 60%, 0 60%);
+}
+.review-cwes a {
+  display: inline-flex; flex-wrap: wrap; column-gap: 0.55rem;
+  color: var(--ink); font-size: 0.83rem; font-weight: 700; text-underline-offset: 0.17em;
+}
+.review-cwes a span { color: var(--ink-soft); font-weight: 500; }
+.review-takeaway { margin: 0; padding: 0.65rem 0.8rem; background: var(--paper-dim); font-size: 0.88rem; }
+.review-flow {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.35rem;
+  margin: 1.15rem 0; padding: 0; list-style: none;
+}
+.review-flow li {
+  position: relative; padding: 0.58rem 0.65rem; border: 1px solid #d8c79e;
+  border-top: 3px solid var(--actor, var(--accent)); border-radius: 5px;
+  background: #fff8e8; font-size: 0.85rem; font-weight: 700;
+}
+.review-flow li > span, .actor-label { color: var(--actor, var(--ink)); font-weight: 700; }
+.review-flow li > span { display: block; margin-bottom: 0.15rem; font-size: 0.72rem; }
+.actor-label { display: block; font-size: 0.74rem; }
+.actor-alex { --actor: var(--c-dev); }
+.actor-assistant { --actor: var(--c-ai); }
+.actor-intruder { --actor: var(--c-hack); }
+.actor-jordan { --actor: var(--c-user); }
+.review-flow li:not(:last-child)::after {
+  content: ""; position: absolute; width: 1.35rem; height: 10px;
+  top: 50%; left: 100%; transform: translate(1px, -50%);
+  background: var(--string);
+  clip-path: polygon(0 40%, 66% 40%, 66% 0, 100% 50%, 66% 100%, 66% 60%, 0 60%);
+}
+
+/* The exhibit icons sit above the connector. Put the arrowhead just below the next icon's top. */
+.timeline-tight .timeline-icon-wrap { align-self: stretch; }
+.timeline-tight .timeline-step:not(.timeline-step-last) .timeline-icon-wrap::after {
+  height: auto; bottom: -0.9rem;
+}
+.timeline-tight .timeline-step:not(.timeline-step-last) .timeline-icon-wrap::before {
+  content: ""; position: absolute; z-index: 2; left: 50%; bottom: -0.9rem;
+  transform: translateX(-50%); width: 0; height: 0;
+  border: 5px solid transparent; border-bottom: 0; border-top: 7px solid var(--string);
+}
+
+@media (max-width: 560px) {
+  .review-grid, .review-flow { grid-template-columns: minmax(0, 1fr); }
+  .review-flow li:not(:last-child)::after {
+    top: 100%; left: 50%; transform: translate(-50%, 6px) rotate(90deg);
+  }
+}
+
+.mitigation-source { margin-top: 0.75rem; }
