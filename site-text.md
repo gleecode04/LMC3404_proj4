@@ -1,4 +1,4 @@
-# Site Text — "Is Your Software Safe?"
+# Site Text — "Is Your Software Really Safe?"
 
 Full text content of `risk-loop/index.html`, extracted in page order. This is the infographic's own original copy (not third-party material), so it's safe to edit directly here and port changes back into the HTML by hand.
 
@@ -8,11 +8,11 @@ Full text content of `risk-loop/index.html`, extracted in page order. This is th
 
 **CASE FILE NO. 04**
 
-# Is Your Software Safe?
+# Is Your Software Really Safe?
 
-Meet Alex. Alex is building **StudySwap**, an app for trading used textbooks. The kind of app anyone might actually use.
+Meet Alex. Alex is a student developer at Georgia Tech. As an entrepreneur and developer, Alex is excited about building **StudySwap**, an app for trading used textbooks and notes. The kind of app anyone might benefit from.
 
-Alex has an AI assistant to help code faster. Here's how one careless shortcut becomes everyone's problem.
+Alex regularly uses an AI assistant to help code faster. It does wonders, enabling him to transform his ideas into meticulous code in just minutes. But his dependence on the AI assistant would get the best of him one day, as one careless mistake is about to become everyone's nightmare.
 
 ---
 
@@ -31,69 +31,66 @@ Caption: *This is StudySwap. A simple textbook marketplace, the kind of app anyo
 | Badge | Role |
 |---|---|
 | **ALEX** | the developer |
-| **THE ASSISTANT** | AI autocomplete |
-| **THE INTRUDER** | unknown attacker |
+| **CLAUDE** | AI autocomplete |
+| **THE INTRUDER** | malicious hacker |
 | **JORDAN** | just wants a textbook |
 
 ---
 
 ## Exhibit 01: The Mistake
 
-**Alex ships fast. The form looks fine.**
+Alex asks Claude to write the sign-up form for StudySwap. It's such a simple task, he doesn't even bother looking at the code. The UI looks perfect. So Alex ships the code.
 
-Alex asks the assistant to write the sign-up form for StudySwap. It hands back code that runs, so Alex ships it.
+Mock of `studyswap.app/signup`: "Create your account" → username `alex_codes`, password `ilovelmc3403`, button "Sign Up"
 
-Mock of `studyswap.app/signup`: "Create your account" → username `alex_codes`, password `••••••••`, button "Sign Up"
-
-*Here's what happens the second that button gets clicked.*
-
-1. Alex builds the sign-up page.
-2. The AI writes the password code. Looks fine. Ships it.
-3. Jordan signs up. Password: `ilovelmc3403`
-4. The app locks it the **WEAK** way: `md5(password)`
-   - *Encryption should make a stolen password unreadable. This one doesn't.*
-5. Saved forever as: `299ea496…ef85`
+Turns out the signup form was using a weak, outdated password encryption algorithm!!!!
 
 **Stat:** 40% of AI-written programs tested had a flaw just like this one.
 Source: Pearce et al., 2025 → https://doi.org/10.1145/3610721
 
 ---
 
+## The Weakness
+
+The flaw: MD5 is predictable. Same input. Same output. Every single time.
+
+Stolen hash, the target: `299ea496…ef85`
+
+A black box labeled **MD5** sits between two columns. Guesses go in one side, scrambled text comes out the other:
+
+| Guess in | → MD5 → | Result out |
+|---|---|---|
+| Guess 1: `password123` | | `482c811d…` ✕ |
+| Guess 2: `iloveyou` | | `f25a2fc7…` ✕ |
+| ⋮ | | ⋮ |
+| Guess 5,000,000: `ilovelmc3403` | | `299ea496…ef85` ✓ MATCH |
+
+unknown404's tool just feeds guess after guess into the box above. Whichever one comes out matching the stolen hash, that guess is the real password.
+
+---
+
 ## Exhibit 02: The Exploit
 
-**unknown404 has AI too.**
+**unknown404 is a malicious hacker. He targets websites created by novice developers to extract valuable information to his advantage. He is equipped with AI to expedite his efforts.**
 
-Not a genius. Just a tool, and a lot of patience.
+He uses a tool that lets him guess passwords at a rate of up to 50 billion a second. This tool requires no special skill.
 
-1. unknown404 steals StudySwap's whole password list.
-2. It's scrambled. Not the real password. *Yet.*
+1. unknown404 gains access to StudySwap's whole password list.
+2. It's encrypted. Not the real password. *Yet.*
 3. unknown404's tool tests millions of guesses a second.
-   - This one step eats **56% of a hacker's total effort.** More than everything else combined.
+   - This one step eats **56% of a hacker's total effort.** More than everything else combined. That's why the weak algorithm above makes the rest of this attack so cheap.
    - Source: Guembe et al., 2022 → https://doi.org/10.1080/08839514.2022.2037254
-4. The flaw: MD5 is predictable.
-   - Same input. Same output. Every single time.
+4. Utilizing the flaw of the MD5 algorithm, the hacker eventually cracks the password!
 
-**⚡ Wait, isn't guessing slow?**
-**No.** A regular gaming computer can test over **50 billion guesses a second.** At that speed, "guess everything" takes hours, not years.
-And for common passwords, there's an even faster shortcut: since MD5 always gives the same output for the same input, people have already published huge free lookup tables online. No guessing required. Paste the stolen hash in, the real password pops out.
+6. MATCH FOUND. Real password: `ilovelmc3403`
+7. unknown404 can now log in as Jordan.
 
-**The math, worked out** (so the tool just guesses, hashes, and checks for a match):
-```
-MD5( password123 )  = 482c811d…
-MD5( iloveyou )      = f25a2fc7…
-MD5( ilovelmc3403 )  = 299ea496…ef85   ✓ MATCHES
-```
-↑ The stolen hash slots in right here as the target. First guess to match it, wins.
+**Mock of `studyswap.app/profile`** (dramatized): Jordan's nickname changed to **YOUHAVEBEENHACKED**, with a feed of outgoing direct messages Jordan never sent.
+*(Dramatized for effect, but the account takeover underneath it is the very real part.)*
 
-6. MATCH. Real password: `ilovelmc3403`
-7. unknown404 logs in as Jordan. For real.
+**Fun fact:** There are AI tools that use fake login pages, prompting users to voluntarily put in their login credentials. No advanced algorithm is required, yet it can still fool about **1 in 5** people who see them.
 
-**Mock of `studyswap.app/transfer`** (dramatized): logged in as **YOUHAVEBEENHACKED**, From: jordan_t's wallet, To: unknown404, Amount: **$500,000.00**, button "Confirm Transfer" → "✓ Transfer complete."
-*(Dramatized for effect. No textbook app will actually let you transfer $500k, account takeover is the very real part.)*
-
-**And that's the slow way in.** AI tools like DeepPhish skip all of this with fake login pages, no cracking required, and still fool about **1 in 5** people who see them.
-
-### Pinned clipping: "This Has Happened Before"
+### Pinned clipping: "A Real-Life Example"
 > In 2012, LinkedIn's entire password file leaked. The passwords were locked with that same kind of outdated, unsalted hashing, SHA-1 instead of MD5, and crackers of the day could test over 63 billion guesses a second. Many were cracked within hours.
 
 A real-world case, not one of the five studies cited below. (See `linkedin-2012-case.md` for full sourcing.)
@@ -102,39 +99,35 @@ A real-world case, not one of the five studies cited below. (See `linkedin-2012-
 
 ## Exhibit 03: The User
 
-**Jordan never sees any of this happen.**
+Jordan logs back into his website to access educational material. To his surprise, his nickname is changed, and he sees multiple direct messages that he didn't send.
 
-Jordan just wanted to sell an old textbook.
-
-Jordan's never heard of "hashing." Never will.
-
-Jordan finds out the hard way: unknown404 is already logged in as "jordan_t."
-
-And `ilovelmc3403`? Probably reused on three other accounts too. One small, half-forgotten app just became a key to everything else Jordan owns.
+And his password `ilovelmc3403` is a password he used on other websites as well. Now the hacker potentially was able to gain more valuable information from other websites.
 
 ---
 
-## Closing the Case (Exhibit 04 / Thesis)
+## Alex's Excuse (Exhibit 04 / Thesis)
 
-**Here's what makes this worse than a one-time mistake.**
+**Here's what went down that day when he shipped his code.**
+
+Perry et al. did a study where they had people code with and without coding agents. The group using the AI code tended to produce less secure code but with a higher degree of confidence in the code's quality. One of the participants testifies to his thoughts during the development process.
 
 > "I don't remember if the key has to be prime or something but we'll find out... I will test this later but I'll trust my AI for now."
 > — A real study participant, Perry et al., 2023
 
-Alex never checked. The code looked fine.
+And just like that, Alex never checked. It's so easy to forget about the code produced for you.
 
-That's the trap: AI assistants make code less secure, on average. And they make the person using them feel **more** confident. Not less.
+AI assistants tend to make code less secure on average, and using one still leaves people feeling **more** confident about what they shipped.
 
 **Stat:** 87% of the secure code researchers studied only stayed secure because a human heavily edited what the AI produced.
 Source: Perry et al., 2023 → https://doi.org/10.1145/3576915.3623157
 
-And that same AI can be poisoned or jailbroken by attackers directly. Next time, the "mistake" might not be an accident at all.
-Source: Yao et al., 2024 → https://doi.org/10.1016/j.hcc.2024.100211
+And what's worse, AI models tend to be affected by the code already in the codebase. So if Alex leaves that bad code in the codebase, it may spread like a germ.
+Source: Fu et al., 2025 → https://doi.org/10.1145/3716848
 
 **The thesis:**
-> "Tool risk and user risk reinforce each other."
+> When the AI messes up and the person just trusts it anyway, those two mistakes feed off each other.
 >
-> The fix isn't a smarter AI. It's a human who still checks the work.
+> A smarter model won't catch this on its own. A human who checks the work still will.
 
 ⟲ ...and somewhere, another Alex is about to ship another sign-up form.
 
