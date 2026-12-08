@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Case File: Is Your Software Safe?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <span class="stamp">CASE FILE NO. 04</span>
+  <h1>Is Your Software<br>Safe?</h1>
+  <p class="hero-sub">Meet Alex. Alex is building <strong>StudySwap</strong>, an app for trading used textbooks. The kind of app anyone might actually use.</p>
+  <p class="hero-sub">Alex has an AI assistant to help code faster. Here's how one careless shortcut becomes everyone's problem.</p>
+</header>
+
+<section class="site-preview">
+  <div class="browser-mock">
+    <div class="browser-bar">
+      <span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span>
+      <span class="browser-url">studyswap.app</span>
+    </div>
+    <div class="site-body">
+      <div class="site-nav"><span class="site-logo">StudySwap</span><span class="site-search">🔍 Search textbooks…</span></div>
+      <div class="listing-grid">
+        <div class="listing-card"><div class="listing-thumb thumb-a"></div><p class="listing-title">Intro to Psych, 4th Ed.</p><p class="listing-price">$25</p></div>
+        <div class="listing-card"><div class="listing-thumb thumb-b"></div><p class="listing-title">Calculus II</p><p class="listing-price">$40</p></div>
+        <div class="listing-card"><div class="listing-thumb thumb-c"></div><p class="listing-title">Organic Chemistry</p><p class="listing-price">$60</p></div>
+      </div>
+    </div>
+  </div>
+  <p class="site-caption">This is StudySwap. A simple textbook marketplace, the kind of app anyone might actually use.</p>
+</section>
+
+<!-- ============ CAST OF CHARACTERS ============ -->
+<section class="cast" aria-label="The people and systems in this case">
+  <p class="cast-heading"><span class="rule"></span>THE CAST<span class="rule"></span></p>
+  <div class="cast-row">
+
+    <figure class="badge">
+      <span class="pin"></span>
+      <svg viewBox="0 0 100 100" class="badge-art" role="img" aria-label="Alex, the developer">
+        <circle cx="50" cy="50" r="48" class="badge-bg"/>
+        <circle cx="50" cy="46" r="20" class="ink-fill-none ink-stroke"/>
+        <circle cx="41" cy="48" r="7" class="ink-fill-none ink-stroke"/>
+        <circle cx="59" cy="48" r="7" class="ink-fill-none ink-stroke"/>
+        <line x1="48" y1="48" x2="52" y2="48" class="ink-stroke"/>
+        <path d="M30 48 L25 46" class="ink-stroke"/>
+        <path d="M70 48 L75 46" class="ink-stroke"/>
+        <path d="M40 63 Q50 70 60 63" class="ink-fill-none ink-stroke"/>
+        <rect x="68" y="66" width="14" height="12" rx="2" class="accent-dev-fill"/>
+        <path d="M70 66 V62 M74 66 V62 M78 66 V62" class="ink-stroke" stroke-width="1.6"/>
+      </svg>
+      <figcaption><strong>ALEX</strong><span>the developer</span></figcaption>
+    </figure>
+
+    <figure class="badge">
+      <span class="pin"></span>
+      <svg viewBox="0 0 100 100" class="badge-art" role="img" aria-label="The Assistant, an AI coding tool">
+        <circle cx="50" cy="50" r="48" class="badge-bg"/>
+        <rect x="30" y="30" width="40" height="40" rx="10" class="accent-ai-fill"/>
+        <path d="M50 24 L50 30 M50 70 L50 76 M24 50 L30 50 M70 50 L76 50" class="ink-stroke" stroke-width="2"/>
+        <path d="M50 38 L58 48 L50 62 L42 48 Z" class="badge-bg-stroke"/>
+      </svg>
+      <figcaption><strong>THE ASSISTANT</strong><span>AI autocomplete</span></figcaption>
+    </figure>
+
+    <figure class="badge">
+      <span class="pin"></span>
+      <svg viewBox="0 0 100 100" class="badge-art" role="img" aria-label="The Intruder, an unknown attacker">
+        <circle cx="50" cy="50" r="48" class="badge-bg badge-bg-dark"/>
+        <path d="M50 20 C30 20 24 38 24 52 L24 80 L76 80 L76 52 C76 38 70 20 50 20 Z" class="accent-hack-fill"/>
+        <circle cx="42" cy="52" r="2.6" class="eye-dot"/>
+        <circle cx="58" cy="52" r="2.6" class="eye-dot"/>
+      </svg>
+      <figcaption><strong>THE INTRUDER</strong><span>unknown attacker</span></figcaption>
+    </figure>
+
+    <figure class="badge">
+      <span class="pin"></span>
+      <svg viewBox="0 0 100 100" class="badge-art" role="img" aria-label="Jordan, a student using the app">
+        <circle cx="50" cy="50" r="48" class="badge-bg"/>
+        <circle cx="50" cy="42" r="16" class="ink-fill-none ink-stroke"/>
+        <path d="M30 78 Q50 56 70 78" class="ink-fill-none ink-stroke"/>
+        <rect x="60" y="56" width="14" height="18" rx="3" class="accent-user-fill"/>
+        <line x1="63" y1="56" x2="63" y2="50" class="ink-stroke" stroke-width="2"/>
+        <line x1="71" y1="56" x2="71" y2="50" class="ink-stroke" stroke-width="2"/>
+      </svg>
+      <figcaption><strong>JORDAN</strong><span>just wants a textbook</span></figcaption>
+    </figure>
+
+  </div>
+</section>
+
+<div class="thread" aria-hidden="true"></div>
+
+<main>
+
+  <!-- ============ EVIDENCE 01: THE MISTAKE ============ -->
+  <section class="panel-wrap rotate-l">
+    <article class="panel" style="--accent: var(--c-dev)">
+      <span class="pin pin-accent"></span>
+      <div class="photo-corner">
+        <svg viewBox="0 0 100 100" class="photo-art" role="img" aria-label="Alex">
+          <circle cx="50" cy="50" r="48" class="badge-bg"/>
+          <circle cx="50" cy="46" r="20" class="ink-fill-none ink-stroke"/>
+          <circle cx="41" cy="48" r="7" class="ink-fill-none ink-stroke"/>
+          <circle cx="59" cy="48" r="7" class="ink-fill-none ink-stroke"/>
+          <line x1="48" y1="48" x2="52" y2="48" class="ink-stroke"/>
+          <path d="M40 63 Q50 70 60 63" class="ink-fill-none ink-stroke"/>
+          <rect x="68" y="66" width="14" height="12" rx="2" class="accent-dev-fill"/>
+        </svg>
+        <span class="tape"></span>
+      </div>
+      <p class="exhibit-tag">EXHIBIT 01: THE MISTAKE</p>
+      <h2>Alex ships fast. The form looks fine.</h2>
+      <p class="panel-story">Alex asks the assistant to write the sign-up form for StudySwap. It hands back code that runs, so Alex ships it.</p>
+
+      <div class="browser-mock">
+        <div class="browser-bar">
+          <span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span>
+          <span class="browser-url">studyswap.app/signup</span>
+        </div>
+        <div class="form-mock">
+          <p class="form-title">Create your account</p>
+          <div class="fake-input">alex_codes</div>
+          <div class="fake-input">••••••••</div>
+          <div class="fake-btn">Sign Up</div>
+        </div>
+      </div>
+
+      <p class="panel-story panel-story-tight">Here's what happens the second that button gets clicked.</p>
+
+      <div class="timeline timeline-tight" role="img" aria-label="Alex ships the sign-up form. Jordan types a password. Weak encryption locks it badly. It is saved like that forever.">
+        <div class="timeline-step">
+          <div class="timeline-icon-wrap">
+            <div class="timeline-icon"><svg viewBox="0 0 40 40" class="flow-icon"><path d="M9 6 L9 30 L15 25 L19 33 L23 31 L19 23 L27 23 Z" class="ink-stroke flow-icon-fill"/></svg></div>
+          </div>
+          <div class="timeline-text">
+            <p class="timeline-title">Alex builds the sign-up page.</p>
+          </div>
+        </div>
+        <div class="timeline-step">
+          <div class="timeline-icon-wrap">
+            <div class="timeline-icon"><svg viewBox="0 0 40 40" class="flow-icon"><rect x="30" y="10" width="10" height="10" rx="2" class="accent-ai-fill"/><path d="M4 12 L20 25 L36 12" class="ink-fill-none ink-stroke"/></svg></div>
+          </div>
+          <div class="timeline-text">
+            <p class="timeline-title">The AI writes the password code. Looks fine. Ships it.</p>
+          </div>
+        </div>
+        <div class="timeline-step">
+          <div class="timeline-icon-wrap">
+            <div class="timeline-icon"><svg viewBox="0 0 40 40" class="flow-icon"><circle cx="20" cy="13" r="7" class="ink-fill-none ink-stroke"/><path d="M8 34 Q20 20 32 34" class="ink-fill-none ink-stroke"/></svg></div>
+          </div>
+          <div class="timeline-text">
+            <p class="timeline-title">Jordan signs up. Password: <code class="inline-code">ilovelmc3403</code></p>
+          </div>
+        </div>
+        <div class="timeline-step">
+          <div class="timeline-icon-wrap">
+            <div class="timeline-icon timeline-icon-bad"><svg viewBox="0 0 40 40" class="flow-icon"><rect x="11" y="18" width="18" height="15" rx="2" class="ink-fill-none ink-stroke"/><path d="M14 18 V12 a6 6 0 0 1 12 0 V18" class="ink-fill-none ink-stroke"/></svg></div>
+          </div>
+          <div class="timeline-text">
+            <p class="timeline-title">The app locks it the <strong>WEAK</strong> way: <code class="inline-code inline-code-bad">md5(password)</code></p>
+            <p class="micro-callout">Encryption should make a stolen password unreadable. This one doesn't.</p>
+          </div>
+        </div>
+        <div class="timeline-step timeline-step-last">
+          <div class="timeline-icon-wrap">
+            <div class="timeline-icon"><svg viewBox="0 0 40 40" class="flow-icon"><ellipse cx="20" cy="10" rx="14" ry="5" class="ink-fill-none ink-stroke"/><path d="M6 10 V28 a14 5 0 0 0 28 0 V10" class="ink-fill-none ink-stroke"/><path d="M6 19 a14 5 0 0 0 28 0" class="ink-fill-none ink-stroke" stroke-dasharray="2 2"/></svg></div>
+          </div>
+          <div class="timeline-text">
+            <p class="timeline-title">Saved forever as: <code class="inline-code">299ea496…ef85</code></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="stat-row">
+        <div class="donut">
+          <svg viewBox="0 0 120 120" class="donut-svg">
+            <circle cx="60" cy="60" r="50" class="donut-track"/>
+            <circle cx="60" cy="60" r="50" class="donut-arc donut-arc-critical"/>
+          </svg>
+          <span class="donut-figure">40%</span>
+        </div>
+        <p class="stat-copy">of AI-written programs tested had a flaw just like this one.
+          <a class="source-tag" href="https://doi.org/10.1145/3610721" target="_blank" rel="noopener">Source: Pearce et al., 2025 ↗</a>
+        </p>
+      </div>
+    </article>
+  </section>
+
+  <div class="thread" aria-hidden="true"></div>
+
+  <!-- ============ EVIDENCE 02: THE EXPLOIT ============ -->
+  <section class="panel-wrap rotate-r">
+    <article class="panel" style="--accent: var(--c-hack)">
+      <span class="pin pin-accent"></span>
+      <div class="photo-corner photo-corner-r">
+        <svg viewBox="0 0 100 100" class="photo-art" role="img" aria-label="The Intruder">
+          <circle cx="50" cy="50" r="48" class="badge-bg badge-bg-dark"/>
+          <path d="M50 20 C30 20 24 38 24 52 L24 80 L76 80 L76 52 C76 38 70 20 50 20 Z" class="accent-hack-fill"/>
+          <circle cx="42" cy="52" r="2.6" class="eye-dot"/>
+          <circle cx="58" cy="52" r="2.6" class="eye-dot"/>
+        </svg>
+        <span class="tape"></span>
+      </div>
+      <p class="exhibit-tag">EXHIBIT 02: THE EXPLOIT</p>
+      <h2><span class="handle">unknown404</span> has AI too.</h2>
+      <p class="panel-story">Not a genius. Just a tool, and a lot of patience.</p>
+
+      <div class="timeline timeline-tight" role="img" aria-label="unknown404 steals the database, runs millions of guesses through MD5, finds a match, and logs in as Jordan.">
+        <div class="timeline-step">
+          <div class="timeline-icon-wrap">
+            <div class="timeline-icon"><svg viewBox="0 0 40 40" class="flow-icon"><circle cx="16" cy="16" r="10" class="ink-fill-none ink-stroke"/><line x1="24" y1="24" x2="34" y2="34" class="ink-stroke"/></svg></div>
+          </div>
+          <div class="timeline-text">
+            <p class="timeline-title">unknown404 steals StudySwap's whole password list.</p>
+          </div>
+        </div>
+        <div class="timeline-step">
+          <div class="timeline-icon-wrap">
+            <div class="timeline-icon"><svg viewBox="0 0 40 40" class="flow-icon"><rect x="11" y="18" width="18" height="15" rx="2" class="ink-fill-none ink-stroke"/><path d="M14 18 V12 a6 6 0 0 1 12 0 V18" class="ink-fill-none ink-stroke"/><text x="20" y="29" class="icon-text" text-anchor="middle">?</text></svg></div>
+          </div>
+          <div class="timeline-text">
+            <p class="timeline-title">It's scrambled. Not the real password. <em>Yet.</em></p>
+          </div>
+        </div>
+        <div class="timeline-step">
+          <div class="timeline-icon-wrap">
+            <div class="timeline-icon timeline-icon-bad"><svg viewBox="0 0 40 40" class="flow-icon"><path d="M6 30 A14 14 0 0 1 34 30" class="ink-fill-none ink-stroke"/><line x1="20" y1="30" x2="28" y2="16" class="ink-stroke" stroke-width="2.4"/><circle cx="20" cy="30" r="2" class="ink-stroke"/></svg></div>
+          </div>
+          <div class="timeline-text">
+            <p class="timeline-title">unknown404's tool tests millions of guesses a second.</p>
+            <p class="micro-callout">This one step eats <strong>56% of a hacker's total effort.</strong> More than everything else combined.
+              <a class="source-tag" href="https://doi.org/10.1080/08839514.2022.2037254" target="_blank" rel="noopener">Source: Guembe et al., 2022 ↗</a>
+            </p>
+          </div>
+        </div>
+        <div class="timeline-step">
+          <div class="timeline-icon-wrap">
+            <div class="timeline-icon"><svg viewBox="0 0 40 40" class="flow-icon"><path d="M8 14 H32 M8 22 H32" class="ink-stroke" stroke-width="3"/></svg></div>
+          </div>
+          <div class="timeline-text">
+            <p class="timeline-title">The flaw: MD5 is predictable.</p>
+            <p class="micro-callout">Same input. Same output. Every single time.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="shock-fact">
+        <p class="shock-fact-kicker">⚡ WAIT, ISN'T GUESSING SLOW?</p>
+        <p class="shock-fact-line"><strong>No.</strong> A regular gaming computer can test over <strong>50 billion guesses a second.</strong> At that speed, "guess everything" takes hours, not years.</p>
+        <p class="shock-fact-line">And for common passwords, there's an even faster shortcut: since MD5 always gives the same output for the same input, people have already published huge free lookup tables online. No guessing required. Paste the stolen hash in, the real password pops out.</p>
+      </div>
+
+      <div class="equation-card">
+        <p class="equation-caption-top">So the tool just guesses, hashes, and checks for a match:</p>
+        <p class="equation-line">MD5( password123 ) = 482c811d…</p>
+        <p class="equation-line">MD5( iloveyou ) = f25a2fc7…</p>
+        <p class="equation-line equation-match">MD5( ilovelmc3403 ) = 299ea496…ef85 ✓ MATCHES</p>
+        <p class="equation-caption">↑ The stolen hash slots in right here as the target. First guess to match it, wins.</p>
+      </div>
+
+      <div class="timeline timeline-tight">
+        <div class="timeline-step">
+          <div class="timeline-icon-wrap">
+            <div class="timeline-icon timeline-icon-bad"><svg viewBox="0 0 40 40" class="flow-icon"><path d="M10 20 L17 27 L30 12" class="ink-fill-none" stroke="var(--status-critical)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          </div>
+          <div class="timeline-text">
+            <p class="timeline-title">MATCH. Real password: <code class="inline-code inline-code-bad">ilovelmc3403</code></p>
+          </div>
+        </div>
+        <div class="timeline-step timeline-step-last">
+          <div class="timeline-icon-wrap">
+            <div class="timeline-icon"><svg viewBox="0 0 40 40" class="flow-icon"><rect x="10" y="6" width="14" height="28" rx="1" class="ink-fill-none ink-stroke"/><circle cx="20" cy="20" r="1.4" class="ink-stroke"/><path d="M24 20 L34 20 M30 15 L34 20 L30 25" class="ink-fill-none ink-stroke"/></svg></div>
+          </div>
+          <div class="timeline-text">
+            <p class="timeline-title">unknown404 logs in as Jordan. For real.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="browser-mock payment-mock">
+        <div class="browser-bar browser-bar-danger">
+          <span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span>
+          <span class="browser-url">studyswap.app/transfer</span>
+        </div>
+        <div class="form-mock payment-form">
+          <p class="form-title">Logged in as <strong class="handle handle-danger">YOUHAVEBEENHACKED</strong></p>
+          <div class="field-row"><span class="field-label">From</span><div class="fake-input">jordan_t's wallet</div></div>
+          <div class="field-row"><span class="field-label">To</span><div class="fake-input">unknown404</div></div>
+          <div class="field-row"><span class="field-label">Amount</span><div class="fake-input fake-input-amount">$500,000.00</div></div>
+          <div class="fake-btn fake-btn-danger">Confirm Transfer</div>
+          <p class="payment-success">✓ Transfer complete.</p>
+        </div>
+      </div>
+      <p class="dramatization-note">(Dramatized for effect. No textbook app will actually let you transfer $500k, account takeover is the very real part.)</p>
+
+      <div class="tool-chips">
+        <div class="tool-chip"><strong>And that's the slow way in.</strong> AI tools like DeepPhish skip all of this with fake login pages, no cracking required, and still fool about <strong>1 in 5</strong> people who see them.</div>
+      </div>
+    </article>
+
+    <aside class="clipping">
+      <p class="clipping-kicker">THIS HAS HAPPENED BEFORE</p>
+      <p class="clipping-body">In 2012, LinkedIn's entire password file leaked. The passwords were locked with that same kind of outdated, unsalted hashing, SHA-1 instead of MD5, and crackers of the day could test over 63 billion guesses a second. Many were cracked within hours.</p>
+      <p class="clipping-fine">A real-world case, not one of the five studies cited below.
+        <a class="source-tag" href="https://www.theregister.com/2012/06/06/linkedin_password_leak/" target="_blank" rel="noopener">The Register, 2012 ↗</a>
+        <a class="source-tag" href="https://techcrunch.com/2016/05/18/117-million-linkedin-emails-and-passwords-from-a-2012-hack-just-got-posted-online" target="_blank" rel="noopener">TechCrunch, 2016 ↗</a>
+      </p>
+    </aside>
+  </section>
+
+  <div class="thread" aria-hidden="true"></div>
+
+  <!-- ============ EVIDENCE 03: THE USER ============ -->
+  <section class="panel-wrap rotate-l">
+    <article class="panel" style="--accent: var(--c-user)">
+      <span class="pin pin-accent"></span>
+      <div class="photo-corner">
+        <svg viewBox="0 0 100 100" class="photo-art" role="img" aria-label="Jordan">
+          <circle cx="50" cy="50" r="48" class="badge-bg"/>
+          <circle cx="50" cy="42" r="16" class="ink-fill-none ink-stroke"/>
+          <path d="M30 78 Q50 56 70 78" class="ink-fill-none ink-stroke"/>
+          <rect x="60" y="56" width="14" height="18" rx="3" class="accent-user-fill"/>
+        </svg>
+        <span class="tape"></span>
+      </div>
+      <p class="exhibit-tag">EXHIBIT 03: THE USER</p>
+      <h2>Jordan never sees any of this happen.</h2>
+      <p class="panel-story">Jordan just wanted to sell an old textbook.</p>
+      <p class="panel-story">Jordan's never heard of "hashing." Never will.</p>
+      <p class="panel-story">Jordan finds out the hard way: unknown404 is already logged in as "jordan_t."</p>
+      <p class="panel-story">And <code class="inline-code">ilovelmc3403</code>? Probably reused on three other accounts too. One small, half-forgotten app just became a key to everything else Jordan owns.</p>
+    </article>
+  </section>
+
+  <div class="thread" aria-hidden="true"></div>
+
+  <!-- ============ EVIDENCE 04: THESIS / CLOSE ============ -->
+  <section class="panel-wrap rotate-r">
+    <article class="panel panel-final" style="--accent: var(--c-dev)">
+      <span class="pin pin-accent"></span>
+      <div class="photo-corner photo-corner-r">
+        <svg viewBox="0 0 100 100" class="photo-art" role="img" aria-label="Alex, again">
+          <circle cx="50" cy="50" r="48" class="badge-bg"/>
+          <circle cx="50" cy="46" r="20" class="ink-fill-none ink-stroke"/>
+          <circle cx="41" cy="48" r="7" class="ink-fill-none ink-stroke"/>
+          <circle cx="59" cy="48" r="7" class="ink-fill-none ink-stroke"/>
+          <path d="M40 63 Q50 70 60 63" class="ink-fill-none ink-stroke"/>
+        </svg>
+        <span class="tape"></span>
+      </div>
+      <p class="exhibit-tag">CLOSING THE CASE</p>
+      <h2>Here's what makes this worse than a one-time mistake.</h2>
+
+      <blockquote class="pull-quote">"I don't remember if the key has to be prime or something but we'll find out... I will test this later but I'll trust my AI for now."<cite>A real study participant, Perry et al., 2023</cite></blockquote>
+
+      <p class="panel-story">Alex never checked. The code looked fine.</p>
+      <p class="panel-story">That's the trap: AI assistants make code less secure, on average. And they make the person using them feel <strong>more</strong> confident. Not less.</p>
+
+      <div class="stat-row">
+        <div class="donut">
+          <svg viewBox="0 0 120 120" class="donut-svg">
+            <circle cx="60" cy="60" r="50" class="donut-track"/>
+            <circle cx="60" cy="60" r="50" class="donut-arc donut-arc-good"/>
+          </svg>
+          <span class="donut-figure">87%</span>
+        </div>
+        <p class="stat-copy">of the secure code researchers studied only stayed secure because a human heavily edited what the AI produced.
+          <a class="source-tag" href="https://doi.org/10.1145/3576915.3623157" target="_blank" rel="noopener">Source: Perry et al., 2023 ↗</a>
+        </p>
+      </div>
+
+      <p class="panel-story">And that same AI can be poisoned or jailbroken by attackers directly. Next time, the "mistake" might not be an accident at all.
+        <a class="source-tag source-tag-inline" href="https://doi.org/10.1016/j.hcc.2024.100211" target="_blank" rel="noopener">Source: Yao et al., 2024 ↗</a>
+      </p>
+
+      <div class="thesis-box">
+        <p class="thesis-line">"Tool risk and user risk reinforce each other."</p>
+        <p class="thesis-plain">The fix isn't a smarter AI. It's a human who still checks the work.</p>
+      </div>
+
+      <p class="loop-back">⟲ ...and somewhere, another Alex is about to ship another sign-up form.</p>
+    </article>
+  </section>
+
+</main>
+
+<footer class="sources">
+  <p class="sources-label">Sources cited in this case file</p>
+  <ol>
+    <li><a href="https://doi.org/10.1145/3610721" target="_blank" rel="noopener">H. Pearce, B. Ahmad, B. Tan, B. Dolan-Gavitt, and R. Karri, "Asleep at the keyboard? Assessing the security of GitHub Copilot's code contributions," <em>Commun. ACM</em>, vol. 68, no. 2, pp. 96–105, Feb. 2025. ↗</a></li>
+    <li><a href="https://doi.org/10.1145/3576915.3623157" target="_blank" rel="noopener">N. Perry, M. Srivastava, D. Kumar, and D. Boneh, "Do users write more insecure code with AI assistants?," in <em>Proc. ACM SIGSAC Conf. Comput. Commun. Secur. (CCS '23)</em>, Nov. 2023. ↗</a></li>
+    <li><a href="https://doi.org/10.1080/08839514.2022.2037254" target="_blank" rel="noopener">B. Guembe, A. Azeta, S. Misra, V. C. Osamor, L. Fernandez-Sanz, and V. Pospelova, "The emerging threat of AI-driven cyber attacks: A review," <em>Appl. Artif. Intell.</em>, vol. 36, no. 1, Dec. 2022. ↗</a></li>
+    <li><a href="https://doi.org/10.1145/3716848" target="_blank" rel="noopener">Y. Fu, P. Liang, A. Tahir, Z. Li, M. Shahin, J. Yu, and J. Chen, "Security weaknesses of Copilot-generated code in GitHub projects: An empirical study," <em>ACM Trans. Softw. Eng. Methodol.</em>, vol. 34, no. 8, pp. 1–34, Feb. 2025. ↗</a></li>
+    <li><a href="https://doi.org/10.1016/j.hcc.2024.100211" target="_blank" rel="noopener">Y. Yao, J. Duan, K. Xu, Y. Cai, Z. Sun, and Y. Zhang, "A survey on large language model (LLM) security and privacy: The good, the bad, and the ugly," <em>High-Confidence Comput.</em>, vol. 4, no. 2, Jun. 2024. ↗</a></li>
+  </ol>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
